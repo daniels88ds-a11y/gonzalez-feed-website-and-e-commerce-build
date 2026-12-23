@@ -1,0 +1,32 @@
+{% block 'container', class: 'bg-[#2a5e33] text-white' %}
+  <div class="max-w-page mx-auto px-margin grid gap-5 py-12 md:py-20">
+    {% block 'heading', tag: 'h1', variant: 'lg', class: 'max-w-3xl' %}Set your feed order once{% endblock %}
+    {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}Tell us what your animals eat and how often you need it. We keep the order on file so you do not run out.{% endblock %}
+  </div>
+{% endblock %}
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  <div class="grid gap-10 md:grid-cols-[2fr_3fr]">
+    <div class="grid content-start gap-6">
+      {% block 'heading', tag: 'h2', variant: 'md' %}How it works{% endblock %}
+      <div>{% block 'text', tag: 'h3', variant: 'lg', class: 'font-medium' %}Send your usual order{% endblock %}{% block 'text', class: 'm-0' %}Feed, quantity and how often.{% endblock %}</div>
+      <div>{% block 'text', tag: 'h3', variant: 'lg', class: 'font-medium' %}We confirm price and day{% endblock %}{% block 'text', class: 'm-0' %}Nothing is charged from this form.{% endblock %}</div>
+      <div>{% block 'text', tag: 'h3', variant: 'lg', class: 'font-medium' %}Change it when you need to{% endblock %}{% block 'text', class: 'm-0' %}Call {{ settings.business_phone | escape }} to skip, add or stop.{% endblock %}</div>
+      {% block 'link', url: '/pages/hay-calculator', class: 'self-start' %}Not sure how much hay? Use the calculator{% endblock %}
+    </div>
+    <div class="bg-surface-secondary p-5 md:p-8">
+      {%- capture submit -%}{% block 'button', type: 'submit', class: 'rounded-button h-12 px-6' %}Send standing order{% endblock %}{%- endcapture -%}
+      {%- capture fields -%}
+Your name|name|text|y
+Phone|phone|tel|y
+Email|email|email|y
+Feed|Product|select|y|Jurupa Valley Horse Mix, California Rancher Cattle Pellet, Premium Poultry Pellets, Hay, More than one
+How many bags or bales|Quantity|number|y
+How often|Frequency|select|y|Every week, Every 2 weeks, Every 4 weeks, Every 6 weeks
+Pickup or delivery|Method|select|y|Pickup at the yard, Delivery
+Delivery ZIP|ZIP|text|
+Anything else?|body|area|
+      {%- endcapture -%}
+      {% render 'inquiry-form', id: 'standing-form', topic: 'Standing order', fields: fields, submit: submit %}
+    </div>
+  </div>
+{% endblock %}

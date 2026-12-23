@@ -1,0 +1,48 @@
+{% doc %}
+  Inquiry form on Shopify's contact endpoint. Fields come from a list, one per line: Label|key|type|required|option,option
+
+  @param {string} fields - Field list
+  @param {string} topic - Subject line that reaches the store inbox
+  @param {string} submit - Captured submit button
+  @param {string} id - Unique form id
+
+  @example
+  {% render 'inquiry-form', id: 'x', topic: 'Wholesale', fields: list, submit: button %}
+{% enddoc %}
+{%- form 'contact', id: id -%}
+  {%- if form.posted_successfully? -%}
+    <div role="status" tabindex="-1" autofocus class="mb-6 border-s-4 border-s-success bg-success/10 p-4">Thank you. We have your request and will get back to you.</div>
+  {%- endif -%}
+  {%- if form.errors -%}
+    <div role="alert" class="mb-6 border-s-4 border-s-critical bg-critical/10 p-4">{{ form.errors | default_errors }}</div>
+  {%- endif -%}
+  <input type="hidden" name="contact[Topic]" value="{{ topic | escape }}">
+  <div class="grid gap-5 sm:grid-cols-2">
+    {%- assign lines = fields | strip | newline_to_br | split: '<br />' -%}
+    {%- for line in lines -%}
+      {%- liquid
+        assign f = line | strip | split: '|'
+        assign field_id = id | append: '-' | append: forloop.index
+        assign prefill = ''
+        if f[1] == 'Product' and product_name != blank
+          assign prefill = product_name
+        endif
+      -%}
+      <div class="space-y-1.5{% if f[2] == 'area' %} sm:col-span-2{% endif %}">
+        <label for="{{ field_id }}" class="block text-sm font-medium">{{ f[0] }}{% if f[3] == 'y' %}<span class="text-critical ms-0.5" aria-hidden="true">*</span>{% endif %}</label>
+        {%- case f[2] -%}
+          {%- when 'select' -%}
+            {%- assign options = f[4] | split: ',' -%}
+            <select id="{{ field_id }}" name="contact[{{ f[1] }}]" class="w-full min-h-touch-target border border-on-surface rounded-input bg-surface px-3"{% if f[3] == 'y' %} required{% endif %}>
+              {%- for option in options -%}<option value="{{ option | strip | escape }}">{{ option | strip }}</option>{%- endfor -%}
+            </select>
+          {%- when 'area' -%}
+            <textarea id="{{ field_id }}" name="contact[{{ f[1] }}]" rows="4" class="border-on-surface"{% if f[3] == 'y' %} required{% endif %}></textarea>
+          {%- else -%}
+            <input id="{{ field_id }}" type="{{ f[2] }}" name="contact[{{ f[1] }}]" class="border-on-surface"{% if f[2] == 'email' or f[2] == 'tel' %} autocomplete="{{ f[2] }}"{% endif %}{% if f[2] == 'number' %} min="1" inputmode="numeric"{% endif %}{% if f[3] == 'y' %} required{% endif %}>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="mt-6">{{ submit }}</div>
+{%- endform -%}

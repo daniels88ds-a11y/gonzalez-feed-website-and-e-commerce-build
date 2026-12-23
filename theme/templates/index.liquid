@@ -1,0 +1,127 @@
+{%- liquid
+  assign phone_link = settings.business_phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-'
+  assign bags = collections.all.products
+  assign loader_photo = images['gf-loading.jpg']
+  assign loader_w = loader_photo.width | plus: 0
+  assign tractor_photo = images['gf-tractor.jpg']
+  assign tractor_w = tractor_photo.width | plus: 0
+  assign hay_photo = images['gf-hay-yard.jpg']
+  assign hay_w = hay_photo.width | plus: 0
+  assign mill_photo = images['gf-mill.jpg']
+  assign mill_w = mill_photo.width | plus: 0
+-%}
+
+{%- comment -%} Hero: headline on ink over three category panels, one per bag color. {%- endcomment -%}
+{% block 'container', class: 'bg-interactive text-white', attributes: 'aria-labelledby="home-hero-heading"' %}
+  <div class="max-w-page mx-auto px-margin grid gap-6 pt-10 pb-8 md:grid-cols-[3fr_2fr] md:items-end md:pt-14 md:pb-10">
+    {% block 'heading', tag: 'h1', variant: 'xl', class: 'uppercase max-md:text-4xl! leading-none!', attributes: 'id="home-hero-heading"' %}Feed milled in Jurupa Valley since 2001{% endblock %}
+    <div class="grid gap-5">
+      {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}Horse, cattle and poultry feed by the bag, by the barrel or by the truckload, straight from our own pellet line.{% endblock %}
+      <div class="flex flex-wrap gap-3">
+        {% block 'button', url: routes.all_products_collection_url, variant: 'button-surface', class: 'rounded-button h-12 px-6' %}Shop feed{% endblock %}
+        {% block 'button', url: '/pages/wholesale', variant: 'button-ghost', class: 'rounded-button h-12 px-6 text-white! border-2 border-white hover:bg-white/15!' %}Get wholesale pricing{% endblock %}
+      </div>
+    </div>
+  </div>
+  <ul role="list" class="grid grid-cols-3">
+    {%- for product in bags limit: 3 -%}
+      {%- liquid
+        assign panel = 'bg-[#8a5a2b]'
+        assign animal = product.type
+        if product.tags contains 'Horse'
+          assign panel = 'bg-[#1b6480]'
+          assign target = collections['horse-feed'].url
+        elsif product.tags contains 'Cattle'
+          assign panel = 'bg-[#2a5e33]'
+          assign target = collections['cattle-feed'].url
+        elsif product.tags contains 'Poultry'
+          assign panel = 'bg-[#b8281a]'
+          assign target = collections['poultry-feed'].url
+        else
+          assign target = product.url
+        endif
+      -%}
+      <li class="{{ panel }}">
+        <a href="{{ target }}" class="group flex h-full flex-col text-white no-underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+          <span class="flex items-center justify-between gap-2 p-3 font-heading text-lg leading-tight md:px-6 md:py-5 md:text-3xl">{{ animal | escape }}<span aria-hidden="true" class="hidden size-6 md:block">{{ 'icon-arrow-right.svg' | inline_asset_content }}</span></span>
+          <span class="block overflow-hidden h-44 sm:h-72 md:h-[26rem] px-3 md:px-12">
+            {% render 'feed-bag', product: product, class: 'w-full h-auto max-w-[22rem] mx-auto block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-3', loading: 'eager' %}
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{% endblock %}
+
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-8 md:mb-10' %}Three ways to load up{% endblock %}
+  <div class="grid gap-10 md:grid-cols-3 md:gap-8">
+    <div class="flex flex-col gap-3">
+      {%- if tractor_w > 0 -%}{% block 'image', fallback_image: tractor_photo, alt: 'Red loader beside filled Gonzalez Feed bags', aspect_ratio: 'aspect-square', attributes: 'loading="lazy"' %}{% endblock %}{%- endif -%}
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mt-1' %}By the bag{% endblock %}
+      {% block 'text', class: 'm-0' %}50 lb bags of horse mix, cattle pellets and poultry pellets, ready to go.{% endblock %}
+      {% block 'link', url: routes.all_products_collection_url, class: 'mt-auto self-start' %}Shop bagged feed{% endblock %}
+    </div>
+    <div class="flex flex-col gap-3">
+      {%- if loader_w > 0 -%}{% block 'image', fallback_image: loader_photo, alt: 'Loader filling a blue barrel in a pickup bed', aspect_ratio: 'aspect-square', attributes: 'loading="lazy"' %}{% endblock %}{%- endif -%}
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mt-1' %}By the barrel{% endblock %}
+      {% block 'text', class: 'm-0' %}Back your truck in with your own barrels. We fill them with the loader, right in the bed.{% endblock %}
+      <a href="tel:{{ phone_link }}" class="mt-auto self-start underline underline-offset-4">Call {{ settings.business_phone | escape }}</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      {%- if hay_w > 0 -%}{% block 'image', fallback_image: hay_photo, alt: 'Stacked hay bales and a Gonzalez Feed truck in the yard', aspect_ratio: 'aspect-square', attributes: 'loading="lazy"' %}{% endblock %}{%- endif -%}
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mt-1' %}Hay and bulk loads{% endblock %}
+      {% block 'text', class: 'm-0' %}Hay and larger loads for barns, ranches and feed stores. Tell us what you need and where it is going.{% endblock %}
+      {% block 'link', url: '/pages/delivery', class: 'mt-auto self-start' %}Ask about delivery{% endblock %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'bg-[#2a5e33] text-white' %}
+  <div class="max-w-page mx-auto px-margin py-14 md:py-20">
+    <div class="mb-8 grid gap-3 md:grid-cols-2 md:items-end">
+      {% block 'heading', tag: 'h2', variant: 'md' %}How much hay do you need this month?{% endblock %}
+      {% block 'text', class: 'm-0 max-w-prose' %}Order the right load the first time. Change the numbers to match your barn.{% endblock %}
+    </div>
+    {% render 'hay-calculator' %}
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  <div class="grid gap-8 md:gap-14 {% if mill_w > 0 %}md:grid-cols-2 md:items-center{% endif %}">
+    {%- if mill_w > 0 -%}{% block 'image', fallback_image: mill_photo, alt: 'Working on the pellet mill in a Gonzalez Feed shirt', aspect_ratio: 'aspect-[3/4]', attributes: 'loading="lazy"' %}{% endblock %}{%- endif -%}
+    <div class="grid content-center gap-5">
+      {% block 'heading', tag: 'h2', variant: 'lg' %}We run the mill, so you know who made your feed{% endblock %}
+      {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}Our pellet line is on site in Jurupa Valley. The people who load your truck work alongside the people who make the feed. Have a question about a ration? Ask at the counter.{% endblock %}
+      <div class="flex flex-wrap gap-3">{% block 'button', url: '/pages/contact', class: 'rounded-button h-12 px-6' %}Visit or call us{% endblock %}</div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'grid md:grid-cols-2' %}
+  <div class="bg-surface-secondary px-margin py-12 md:py-16 md:ps-[max(var(--spacing-margin),calc((100vw-var(--spacing-page))/2+var(--spacing-margin)))] md:pe-12">
+    {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-4' %}Never run out{% endblock %}
+    {% block 'text', class: 'mb-6 max-w-prose' %}Set up a standing order. Pick your feed, how much and how often, and we plan your order around it.{% endblock %}
+    {% block 'button', url: '/pages/standing-orders', class: 'rounded-button h-12 px-6' %}Start a standing order{% endblock %}
+  </div>
+  <div class="bg-[#b8281a] text-white px-margin py-12 md:py-16 md:ps-12 md:pe-[max(var(--spacing-margin),calc((100vw-var(--spacing-page))/2+var(--spacing-margin)))]">
+    {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-4' %}Buying for a ranch or a store?{% endblock %}
+    {% block 'text', class: 'mb-6 max-w-prose' %}We sell to barns, ranches and feed stores. Apply once and we will quote on your volume.{% endblock %}
+    {% block 'button', url: '/pages/wholesale', variant: 'button-surface', class: 'rounded-button h-12 px-6' %}Apply for wholesale{% endblock %}
+  </div>
+{% endblock %}
+
+{%- assign tips = blogs['news'].articles -%}
+{%- if tips.size > 0 -%}
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-8' %}Feeding tips{% endblock %}
+  <ul role="list" class="grid gap-8 md:grid-cols-3">
+    {%- for article in tips limit: 3 -%}
+      <li class="border-t-2 border-on-surface pt-5">
+        <h3 class="mb-3 font-heading text-2xl leading-tight"><a href="{{ article.url }}" class="text-on-surface no-underline hover:underline underline-offset-4">{{ article.title | escape }}</a></h3>
+        <p class="m-0">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+{% endblock %}
+{%- endif -%}

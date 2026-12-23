@@ -1,0 +1,77 @@
+{% doc %}
+  Product bag picture: the product photo, else an uploaded brand photo from Files, else a drawn kraft bag in the product's band color.
+
+  @param {product} product - Product to show
+  @param {string} [class] - Utilities for the root element
+  @param {string} [sizes] - Responsive sizes
+  @param {string} [loading] - Image loading strategy
+
+  @example
+  {% render 'feed-bag', product: product, class: 'size-full' %}
+{% enddoc %}
+{%- liquid
+  assign file = ''
+  assign band = '#8a5a2b'
+  assign words = product.title | split: ' '
+  if product.tags contains 'Horse'
+    assign file = 'gf-bag-horse.jpg'
+    assign band = '#1b6480'
+  elsif product.tags contains 'Cattle'
+    assign file = 'gf-bag-cattle.jpg'
+    assign band = '#2a5e33'
+  elsif product.tags contains 'Poultry'
+    assign file = 'gf-bag-poultry.jpg'
+    assign band = '#b8281a'
+  endif
+  assign photo = product.featured_image
+  if photo == blank and file != ''
+    assign photo = images[file]
+  endif
+  assign photo_w = photo.width | plus: 0
+  assign size_attr = sizes | default: '(min-width: 768px) 33vw, 100vw'
+  assign load_attr = loading | default: 'lazy'
+  assign half = words.size | divided_by: 2.0 | ceil
+-%}
+{%- if photo_w > 0 -%}
+  <img src="{{ photo | image_url: width: 900 }}" srcset="{{ photo | image_url: width: 450 }} 450w, {{ photo | image_url: width: 700 }} 700w, {{ photo | image_url: width: 1000 }} 1000w" sizes="{{ size_attr }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="{{ load_attr }}" alt="{{ product.title | escape }}, 50 lb bag" class="object-cover {{ class }}">
+{%- else -%}
+  <svg viewBox="0 0 440 760" role="img" aria-label="{{ product.title | escape }}, 50 lb bag" class="{{ class }}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bag-{{ product.id }}" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".12" stop-color="#000" stop-opacity=".04"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".38"/>
+      </linearGradient>
+      <clipPath id="clip-{{ product.id }}"><path d="M10 12 Q220 2 430 12 L426 48 Q404 90 408 170 L412 660 Q414 700 434 742 Q220 762 6 742 Q26 700 28 660 L32 170 Q36 90 14 48Z"/></clipPath>
+    </defs>
+    <ellipse cx="220" cy="742" rx="214" ry="15" fill="#000" opacity=".35"/>
+    <g clip-path="url(#clip-{{ product.id }})">
+      <rect width="440" height="760" fill="#dcc29a"/>
+      <path d="M0 40 Q220 50 440 40 V0 H0Z" fill="#c9ab7d"/>
+      <path d="M0 352 Q220 360 440 352 V676 Q220 690 0 676Z" fill="{{ band }}"/>
+      <g fill="none" stroke="#a67c52" stroke-width="4"><path d="M118 156 H152 Q220 96 288 156 H322 V182 H372 V256 H322 V282 H288 Q220 342 152 282 H118 V256 H68 V182 H118Z"/></g>
+      <path d="M140 128 Q220 72 300 128 M140 310 Q220 366 300 310" fill="none" stroke="#231f20" stroke-width="11" stroke-dasharray="5 5"/>
+      <g text-anchor="middle" font-family="var(--font-heading)">
+        <text x="220" y="230" font-size="38" fill="#231f20" textLength="280" lengthAdjust="spacingAndGlyphs">GONZALEZ FEED</text>
+        <text x="220" y="258" font-size="19" fill="#231f20">JURUPA VALLEY</text>
+        <text x="220" y="290" font-size="14" fill="#231f20">EST. 2001</text>
+        <g fill="#f3e6cd">
+          {%- assign row = 0 -%}
+          {%- if words.size > 3 -%}
+            {%- capture first_line -%}{{ words[0] }} {{ words[1] }}{%- endcapture -%}
+            <text x="220" y="430" font-size="32" textLength="296" lengthAdjust="spacingAndGlyphs">{{ first_line | upcase | escape }}</text>
+            <text x="220" y="502" font-size="70" {% if words[2].size > 6 %}textLength="300" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ words[2] | upcase | escape }}</text>
+            <text x="220" y="564" font-size="58">{{ words[3] | upcase | escape }}</text>
+          {%- elsif words.size == 3 -%}
+            <text x="220" y="430" font-size="38">{{ words[0] | upcase | escape }}</text>
+            <text x="220" y="500" font-size="66" {% if words[1].size > 6 %}textLength="300" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ words[1] | upcase | escape }}</text>
+            <text x="220" y="564" font-size="58" {% if words[2].size > 6 %}textLength="290" lengthAdjust="spacingAndGlyphs"{% endif %}>{{ words[2] | upcase | escape }}</text>
+          {%- else -%}
+            <text x="220" y="500" font-size="44">{{ product.title | upcase | escape }}</text>
+          {%- endif -%}
+          <text x="220" y="640" font-size="22" textLength="300" lengthAdjust="spacingAndGlyphs">NET WT. 50 LB (22.68 KG)</text>
+        </g>
+      </g>
+      <g stroke="#000" stroke-opacity=".12" stroke-width="7" fill="none" stroke-linecap="round"><path d="M34 90 Q70 130 62 190 M406 96 Q372 140 384 200 M40 600 Q76 640 66 700 M402 590 Q372 640 382 706"/></g>
+      <rect width="440" height="760" fill="url(#bag-{{ product.id }})"/>
+    </g>
+  </svg>
+{%- endif -%}

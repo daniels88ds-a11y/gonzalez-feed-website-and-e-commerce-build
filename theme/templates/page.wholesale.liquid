@@ -1,0 +1,47 @@
+{% block 'container', class: 'bg-[#b8281a] text-white' %}
+  <div class="max-w-page mx-auto px-margin grid gap-5 py-12 md:py-20">
+    {% block 'heading', tag: 'h1', variant: 'lg', class: 'max-w-3xl' %}Feed for ranches, barns and feed stores{% endblock %}
+    {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}Buy straight from the mill. Tell us your volume and we will send a price list that fits it.{% endblock %}
+  </div>
+{% endblock %}
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-8' %}Who we supply{% endblock %}
+  <div class="grid gap-8 md:grid-cols-3">
+    <div class="border-t-4 border-[#1b6480] pt-5">
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mb-3' %}Barns and stables{% endblock %}
+      {% block 'text', class: 'm-0' %}Regular orders of horse mix and hay for boarding, lesson and training barns. Best with a standing order.{% endblock %}
+    </div>
+    <div class="border-t-4 border-[#2a5e33] pt-5">
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mb-3' %}Ranches and dairies{% endblock %}
+      {% block 'text', class: 'm-0' %}Cattle pellets in bags or bulk, priced on what you use in a month.{% endblock %}
+    </div>
+    <div class="border-t-4 border-[#a67c52] pt-5">
+      {% block 'heading', tag: 'h3', variant: 'sm', class: 'mb-3' %}Feed stores and dealers{% endblock %}
+      {% block 'text', class: 'm-0' %}Carry Gonzalez Feed bags in your store. Tell us your area and we will talk about dealer pricing and territory.{% endblock %}
+    </div>
+  </div>
+{% endblock %}
+{% block 'container', class: 'bg-surface-secondary' %}
+  <div class="max-w-page mx-auto px-margin grid gap-10 py-14 md:grid-cols-[2fr_3fr] md:py-20">
+    <div>
+      {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-4' %}Apply for wholesale pricing{% endblock %}
+      {% block 'text', class: 'mb-6 max-w-prose' %}It takes about two minutes. We review your application, call you to confirm the details, then set your prices.{% endblock %}
+      {% block 'text', class: 'm-0' %}Rather talk? Call {{ settings.business_phone | escape }}.{% endblock %}
+    </div>
+    <div class="bg-surface p-5 md:p-8">
+      {%- capture submit -%}{% block 'button', type: 'submit', class: 'rounded-button h-12 px-6' %}Send application{% endblock %}{%- endcapture -%}
+      {%- capture fields -%}
+Your name|name|text|y
+Business name|Business|text|y
+Email|email|email|y
+Phone|phone|tel|y
+Type of business|Type|select|y|Barn or stable, Ranch, Dairy, Feed store or dealer, Other
+Bags per month|Volume|select|y|Under 20, 20 to 99, 100 to 499, 500 or more, Bulk loads
+Delivery city or ZIP|Location|text|y
+Seller's permit number, if you resell|Permit|text|
+What do you buy now?|body|area|y
+      {%- endcapture -%}
+      {% render 'inquiry-form', id: 'wholesale-form', topic: 'Wholesale application', fields: fields, submit: submit %}
+    </div>
+  </div>
+{% endblock %}

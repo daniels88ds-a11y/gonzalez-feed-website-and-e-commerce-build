@@ -1,0 +1,36 @@
+{% block 'container', class: 'bg-[#1b6480] text-white' %}
+  <div class="max-w-page mx-auto px-margin grid gap-5 py-12 md:py-20">
+    {% block 'heading', tag: 'h1', variant: 'lg', class: 'max-w-3xl' %}Pick up at the yard or ask for delivery{% endblock %}
+    {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}We load bags, barrels and bales at {{ settings.business_street | escape }}. For delivery, send your ZIP and order size and we will confirm the day and cost.{% endblock %}
+  </div>
+{% endblock %}
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  <div class="grid gap-10 md:grid-cols-[2fr_3fr]">
+    <div class="grid content-start gap-8">
+      <div>
+        {% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}Picking up{% endblock %}
+        {% block 'text', class: 'm-0' %}Call ahead on large orders so we can have them ready. Bring straps for hay, and lids if we are filling your barrels.{% endblock %}
+      </div>
+      <div>
+        {% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}Getting a delivery{% endblock %}
+        {% block 'text', class: 'm-0' %}Have a clear, dry spot ready that a truck can reach. Tell us about gates, soft ground, low branches or loose animals.{% endblock %}
+      </div>
+      <div>
+        {% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}When it arrives{% endblock %}
+        {% block 'text', class: 'm-0' %}Check the bag count and look for tears or damp bales before the driver leaves.{% endblock %}
+      </div>
+    </div>
+    <div class="bg-surface-secondary p-5 md:p-8">
+      {% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-6' %}Get a delivery quote{% endblock %}
+      {%- capture submit -%}{% block 'button', type: 'submit', class: 'rounded-button h-12 px-6' %}Get my quote{% endblock %}{%- endcapture -%}
+      {%- capture fields -%}
+Your name|name|text|y
+Phone|phone|tel|y
+Email|email|email|y
+Delivery ZIP|ZIP|text|y
+What do you need?|body|area|y
+      {%- endcapture -%}
+      {% render 'inquiry-form', id: 'delivery-form', topic: 'Delivery quote', fields: fields, submit: submit %}
+    </div>
+  </div>
+{% endblock %}

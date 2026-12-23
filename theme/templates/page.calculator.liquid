@@ -1,0 +1,20 @@
+{% block 'container', class: 'bg-[#2a5e33] text-white' %}
+  <div class="max-w-page mx-auto px-margin py-12 md:py-20">
+    <div class="mb-8 grid gap-4">
+      {% block 'heading', tag: 'h1', variant: 'lg' %}Hay calculator{% endblock %}
+      {% block 'text', variant: 'lg', class: 'm-0 max-w-prose' %}See how many bales your animals need for the next 30 days.{% endblock %}
+    </div>
+    {% render 'hay-calculator' %}
+  </div>
+{% endblock %}
+{% block 'container', class: 'max-w-page mx-auto px-margin w-full py-14 md:py-20' %}
+  <div class="grid gap-8 md:grid-cols-3">
+    <div>{% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}Weigh a bale{% endblock %}{% block 'text', class: 'm-0' %}Bales differ by type, press and moisture. Weigh two or three and use the average.{% endblock %}</div>
+    <div>{% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}Watch the waste{% endblock %}{% block 'text', class: 'm-0' %}Hay fed on the ground can lose far more than hay in a feeder. Raise the waste number if you see hay left in the bedding.{% endblock %}</div>
+    <div>{% block 'heading', tag: 'h2', variant: 'sm', class: 'mb-3' %}Order before the last week{% endblock %}{% block 'text', class: 'm-0' %}Keep enough of the old load to blend with the new one for 7 to 10 days.{% endblock %}</div>
+  </div>
+  <div class="mt-10 flex flex-wrap gap-3">
+    {% block 'button', url: '/pages/standing-orders', class: 'rounded-button h-12 px-6' %}Start a standing order{% endblock %}
+    {% block 'button', url: '/blogs/news/how-much-hay-does-a-horse-need', variant: 'button-outline', class: 'rounded-button h-12 px-6' %}Read the hay guide{% endblock %}
+  </div>
+{% endblock %}

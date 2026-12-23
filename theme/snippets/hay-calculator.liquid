@@ -1,0 +1,28 @@
+{% doc %}
+  Hay calculator: animals, weight, waste and bale size to bales per month. Values shown before script match the default inputs.
+
+  @example
+  {% render 'hay-calculator' %}
+{% enddoc %}
+<s-hay-calculator class="grid bg-surface text-on-surface md:grid-cols-[3fr_2fr]">
+  <div class="grid content-start gap-5 p-5 sm:grid-cols-2 md:p-8">
+    <div class="space-y-1.5 sm:col-span-2">
+      <label for="hay-animal" class="block text-sm font-medium">Animal</label>
+      <select id="hay-animal" name="animal" class="w-full min-h-touch-target border border-on-surface rounded-input bg-surface px-3">
+        <option value="2" data-weight="1000">Horse, about 2% of body weight a day</option>
+        <option value="2.5" data-weight="1200">Beef cow, about 2.5% of body weight a day</option>
+        <option value="3" data-weight="150">Goat or sheep, about 3% of body weight a day</option>
+      </select>
+    </div>
+    <div class="space-y-1.5"><label for="hay-count" class="block text-sm font-medium">How many</label><input id="hay-count" name="count" type="number" min="1" value="2" inputmode="numeric" class="border-on-surface"></div>
+    <div class="space-y-1.5"><label for="hay-weight" class="block text-sm font-medium">Weight of each, lb</label><input id="hay-weight" name="weight" type="number" min="1" value="1000" inputmode="numeric" class="border-on-surface"></div>
+    <div class="space-y-1.5"><label for="hay-bale" class="block text-sm font-medium">Bale weight, lb</label><input id="hay-bale" name="bale" type="number" min="1" value="100" inputmode="numeric" class="border-on-surface"></div>
+    <div class="space-y-1.5"><label for="hay-waste" class="block text-sm font-medium">Extra for waste, %</label><input id="hay-waste" name="waste" type="number" min="0" max="60" value="10" inputmode="numeric" class="border-on-surface"></div>
+  </div>
+  <div class="flex flex-col justify-center gap-4 bg-surface-secondary p-5 md:p-8" role="status">
+    <p class="m-0"><span data-bales class="block font-heading text-7xl leading-none text-accent">14</span><span class="mt-2 block text-lg font-medium">bales for 30 days</span></p>
+    <p class="m-0"><strong data-daily>44</strong> lb a day, <strong data-monthly>1,320</strong> lb a month</p>
+    <p class="m-0 text-sm">An estimate for adult animals on hay alone. Pasture, work, pregnancy and weather change it.</p>
+  </div>
+</s-hay-calculator>
+<script type="module" src="{{ 's-hay-calculator.js' | asset_url }}"></script>
