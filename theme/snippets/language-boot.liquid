@@ -1,0 +1,24 @@
+{% doc %}
+  Reads the saved language, or ?lang=es from a shared link, before first paint. Hides the page for at most 2 seconds while Spanish loads, so visitors do not see English flash first. Unused once Shopify languages are published.
+
+  @example
+  {% render 'language-boot' %}
+{% enddoc %}
+{%- if localization.available_languages.size < 2 -%}
+<style>html.gf-lang-pending body { visibility: hidden; }</style>
+<script>
+  (() => {
+    const wanted = new URLSearchParams(location.search).get('lang');
+    let language = wanted;
+    try {
+      if (['es', 'en'].includes(wanted)) localStorage.setItem('gf-language', wanted);
+      language = localStorage.getItem('gf-language');
+    } catch {}
+    if (language !== 'es') return;
+    const root = document.documentElement;
+    root.classList.add('gf-lang-pending');
+    setTimeout(() => root.classList.remove('gf-lang-pending'), 2000);
+  })();
+</script>
+<script type="module" src="{{ 's-language.js' | asset_url }}"></script>
+{%- endif -%}

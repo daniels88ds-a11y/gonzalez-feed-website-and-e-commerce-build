@@ -49,7 +49,7 @@ function swap(node, slot, current, write, override) {
   const slots = saved.get(node) ?? new Map();
   if (slots.get(slot)?.es === current) return;
   const es = override ?? translate(current);
-  if (es == null || es === current) return;
+  if (es == null) return;
   const value = slot === '#text' ? current.match(/^\s*/)[0] + es + current.match(/\s*$/)[0] : es;
   if (value === current) return;
   slots.set(slot, { en: current, es: value });
@@ -59,7 +59,8 @@ function swap(node, slot, current, write, override) {
 
 function visit(node, action) {
   const start = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
-  if (!start || start.closest?.(SKIP)) return;
+  if (!start?.closest) return;
+  if (start.closest(SKIP)) return;
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, (item) =>
     item.nodeType === Node.ELEMENT_NODE && item.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
   for (let item = node; item; item = walker.nextNode()) action(item);
@@ -91,10 +92,14 @@ function toEnglish(node) {
 
 const observer = new MutationObserver((changes) => {
   for (const change of changes) {
-    if (change.type === 'childList') change.addedNodes.forEach((node) => {
-      if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) visit(node, toSpanish);
-    });
-    else if (!(change.target.nodeType === Node.TEXT_NODE ? change.target.parentElement : change.target)?.closest(SKIP)) toSpanish(change.target);
+    if (change.type === 'childList') {
+      change.addedNodes.forEach((node) => {
+        if ([Node.ELEMENT_NODE, Node.TEXT_NODE].includes(node.nodeType)) visit(node, toSpanish);
+      });
+      continue;
+    }
+    const element = change.target.nodeType === Node.TEXT_NODE ? change.target.parentElement : change.target;
+    if (element && !element.closest(SKIP)) toSpanish(change.target);
   }
 });
 
@@ -116,12 +121,18 @@ async function show(language) {
 }
 
 function stored() {
-  try { return localStorage.getItem(KEY) === 'es' ? 'es' : 'en'; } catch { return root.classList.contains('gf-es') ? 'es' : 'en'; }
+  try {
+    return localStorage.getItem(KEY) === 'es' ? 'es' : 'en';
+  } catch {
+    return root.classList.contains('gf-lang-pending') ? 'es' : 'en';
+  }
 }
 
 document.querySelector('[data-language-toggle]')?.addEventListener('click', async () => {
   const next = root.lang === 'es' ? 'en' : 'es';
-  try { localStorage.setItem(KEY, next); } catch { /* Private mode: the choice lasts for this page. */ }
+  try {
+    localStorage.setItem(KEY, next);
+  } catch { /* Storage blocked: the choice lasts for this page. */ }
   const url = new URL(location.href);
   if (url.searchParams.has('lang')) {
     url.searchParams.delete('lang');

@@ -8,6 +8,7 @@
     {{ 'styles.min.css' | asset_url | stylesheet_tag: preload: true }}
     {% render 'theme-styles' %}
 
+    {% render 'language-boot' %}
     {% render 'lcp-preload' %}
 
     {%- comment -%}
@@ -25,7 +26,8 @@
       <div class="bg-[#b8281a] text-white text-sm">
         <div class="max-w-page mx-auto px-margin flex min-h-10 flex-wrap items-center justify-between gap-x-6">
           <span class="max-md:hidden">{{ settings.business_street | escape }}, {{ settings.business_city | escape }}, {{ settings.business_region | escape }} {{ settings.business_zip | escape }}</span>
-          <a href="tel:{{ settings.business_phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}" class="inline-flex min-h-10 items-center text-white no-underline hover:underline">Call to order: {{ settings.business_phone | escape }}</a>
+          <span class="ms-auto flex items-center gap-5 max-md:w-full max-md:justify-between"><a href="tel:{{ settings.business_phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}" class="inline-flex min-h-10 items-center text-white no-underline hover:underline">Call to order: {{ settings.business_phone | escape }}</a>
+          {%- if localization.available_languages.size < 2 -%}<button type="button" hidden data-language-toggle data-no-translate data-dictionary="{{ 'gf-spanish.js' | asset_url }}" lang="es" class="inline-flex min-h-10 cursor-pointer items-center font-medium text-white underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-white [&[hidden]]:hidden">Español</button>{%- endif -%}</span>
         </div>
       </div>
       <div

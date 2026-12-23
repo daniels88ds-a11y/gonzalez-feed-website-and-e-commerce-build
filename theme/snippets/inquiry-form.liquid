@@ -17,6 +17,7 @@
     <div role="alert" class="mb-6 border-s-4 border-s-critical bg-critical/10 p-4">{{ form.errors | default_errors }}</div>
   {%- endif -%}
   <input type="hidden" name="contact[Topic]" value="{{ topic | escape }}">
+  <input type="hidden" name="contact[Language]" value="English" data-language-field>
   <div class="grid gap-5 sm:grid-cols-2">
     {%- assign lines = fields | strip | newline_to_br | split: '<br />' -%}
     {%- for line in lines -%}

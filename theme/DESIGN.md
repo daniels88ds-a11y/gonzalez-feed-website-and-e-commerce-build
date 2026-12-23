@@ -218,3 +218,4 @@ Use one split-screen launch composition: editorial media and caption beside a re
 - A product at $0 shows a price request form. Saving a price turns on add to cart.
 - Address and phone live in theme settings, Business details.
 - Page copy for this store is written in the templates, not the locale files.
+- Spanish toggle: `assets/s-language.js` swaps text using the pairs in `assets/gf-spanish.js`. New English copy needs a new pair there, or it stays English. `data-es` on an element overrides its pair, `data-no-translate` opts out. Bag labels and product names stay as printed. The toggle hides itself once a second Shopify language is published.

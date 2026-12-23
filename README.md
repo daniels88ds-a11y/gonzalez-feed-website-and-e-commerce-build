@@ -17,6 +17,6 @@ The Shopify storefront for Gonzalez Feed in Jurupa Valley, CA.
 ## Status
 
 - Prices are not set. A product at $0 shows a price request form; saving a price turns on add to cart.
-- The Spanish toggle is unfinished. `theme/assets/gf-spanish.js` (translations) and `theme/assets/s-language.js` (switcher) are written but not connected to the pages yet.
+- The Español/English button in the top bar switches the site. Translations are in `theme/assets/gf-spanish.js`: new English copy needs a Spanish pair there.
 
 Design notes are in `theme/DESIGN.md`.

@@ -43,7 +43,7 @@
       -%}
       <li class="{{ panel }}">
         <a href="{{ target }}" class="group flex h-full flex-col text-white no-underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
-          <span class="flex items-center justify-between gap-2 p-3 font-heading text-lg leading-tight md:px-6 md:py-5 md:text-3xl">{{ animal | escape }}<span aria-hidden="true" class="hidden size-6 md:block">{{ 'icon-arrow-right.svg' | inline_asset_content }}</span></span>
+          <span class="flex items-center justify-between gap-2 p-3 font-heading text-lg leading-tight md:px-6 md:py-5 md:text-3xl"><span{% if product.tags contains 'Horse' %} data-es="Para caballos"{% elsif product.tags contains 'Cattle' %} data-es="Para ganado"{% elsif product.tags contains 'Poultry' %} data-es="Para aves"{% endif %}>{{ animal | escape }}</span><span aria-hidden="true" class="hidden size-6 md:block">{{ 'icon-arrow-right.svg' | inline_asset_content }}</span></span>
           <span class="block overflow-hidden h-44 sm:h-72 md:h-[26rem] px-3 md:px-12">
             {% render 'feed-bag', product: product, class: 'w-full h-auto max-w-[22rem] mx-auto block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-3', loading: 'eager' %}
           </span>
